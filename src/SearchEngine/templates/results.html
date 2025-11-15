@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+	<title>Search Engine X42</title>
+</head>
+
+<link rel="stylesheet" type="text/css" href="/static/default.css">
+<link rel="stylesheet" type="text/css" href="/static/results.css">
+
+<body>
+
+<div class='contentboxt'>
+	<div id="searchfields">
+		<span class="title">Search Engine X42</span>
+		<form action="/search/" method="get" id='searchform'>
+			<input type='text' name='q' size="50" value='{{ term }}'/>
+			<input type='submit' value='Search'/>
+		</form>
+	</div>
+</div>
+
+<div class='contentbox'>
+	<div class='infofield'>
+		Your search term was: {{ term }}.<br>
+		{% if count == 1 %}There was only one result.{% else %}There were {{ count }} results.{% endif %}
+	</div>
+	<div id="resultcontainer">
+		{% if results %}
+			{% for result in results %}
+				<div class='result'>
+					<div class='resultinfo'>
+						Result n: {{ loop.index }}
+					</div>
+					<div class='resultdata'>
+						{{ result.text }}
+					</div>
+					<div class="resultLink">
+						<a href="{{ result.link }}">{{ result.link }}</a>
+					</div>
+				</div>
+			{% endfor %}
+		{% else %}
+			No results found.
+		{% endif %}
+	</div>
+</div>
+
+<div id="footer">2013 - Carlos Camacho</div>
+
+</body>
+
+</html>
